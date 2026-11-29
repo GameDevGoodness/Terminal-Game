@@ -1,3 +1,4 @@
+#include "../include/build_frame.h"
 #include "../include/terminal.h"
 
 #if OS_WINDOWS
@@ -12,22 +13,6 @@
 #include <io.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <wchar.h>
-
-typedef struct
-{
-    wchar_t glyph;
-    bool doubleWide;
-} Cell;
-
-// Program-Wide Constants
-#define SCREEN_WIDTH 137 // In Wide Chars
-#define SCREEN_HEIGHT 32 // In Wide Chars
-
-#define PLAY_AREA_WIDTH 110
-#define PLAY_AREA_HEIGHT 23
-
-static Cell Board[SCREEN_HEIGHT][SCREEN_WIDTH];
 
 int main()
 {
@@ -36,6 +21,7 @@ int main()
     // Lanch the game terminal
     enableRawTerminalMode();
 
+    Window window;
     char input;
 
     while (true)
@@ -58,6 +44,7 @@ int main()
 #else
         usleep(500000);
 #endif
+        displayFrame(window);
     }
 
     return 0;
