@@ -4,16 +4,33 @@
 #include <string.h>
 #include <wchar.h>
 
-void clearFrame(Cell display[][SCREEN_HEIGHT])
+void writeString(Cell *cells, const wchar_t string[], int size)
+{
+    for (int i = 0; i < size; i++)
+    {
+        cells[i].glyph = string[i];
+    }
+}
+
+void clearFrame(Cell display[][SCREEN_WIDTH])
 {
     memset(display, 0, sizeof(Cell) * SCREEN_WIDTH * SCREEN_HEIGHT);
 }
 
-void buildFrame(Window window)
+void buildFrame(Cell display[][SCREEN_WIDTH])
 {
+    const wchar_t *topBorder =
+        L"╒════════════════════════╦══════════════════════════════════════════════════════════════════════════"
+        L"════════════════════════════════════╗";
+
+    writeString(display[0], topBorder, SCREEN_WIDTH);
+
+    const wchar_t *bottomBorder = L"┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┷━━━━━━━━━━━━━━━━━━━━━━━━┷━━━━━━━━━━━━━━━━━━━━━"
+                                  L"━━━┷━━━━━━━━━━━━━━━━━━━━━━━━┷━━━━━━━━━━━━━━━━━━━━━━━━┛";
+    writeString(display[SCREEN_HEIGHT], bottomBorder, SCREEN_WIDTH);
 }
 
-void printFrame(Cell display[][SCREEN_HEIGHT])
+void printFrame(Cell display[][SCREEN_WIDTH])
 {
     int bufferElementCount = SCREEN_WIDTH * SCREEN_HEIGHT;
     wchar_t frameBuffer[bufferElementCount];
@@ -33,6 +50,6 @@ void printFrame(Cell display[][SCREEN_HEIGHT])
 void displayFrame(Window window)
 {
     clearFrame(window.Display);
-    buildFrame(window);
+    buildFrame(window.Display);
     printFrame(window.Display);
 }
