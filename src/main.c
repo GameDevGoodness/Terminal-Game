@@ -1,7 +1,9 @@
 #include "../include/build_frame.h"
+#include "../include/player.h"
 #include "../include/terminal.h"
 
 #if OS_WINDOWS
+#define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
 #else
@@ -11,7 +13,6 @@
 
 #include <fcntl.h>
 #include <io.h>
-#include <stdio.h>
 #include <stdlib.h>
 
 int main()
@@ -20,6 +21,8 @@ int main()
     atexit(restoreTerminal);
     // Lanch the game terminal
     enableRawTerminalMode();
+
+    Player player;
 
     Window window;
     char input;
@@ -33,18 +36,17 @@ int main()
             if (input == 27)
                 break;
             // input logic
-            printf("❤︎\n");
         }
 
         // perform game logic
 
-// sleep for 0.5 seconds
+// sleep for 16 ms
 #if OS_WINDOWS
         Sleep(16);
 #else
-        usleep(500000);
+        usleep(160000);
 #endif
-        displayFrame(window);
+        displayFrame(window, player);
     }
 
     return 0;
