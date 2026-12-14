@@ -7,12 +7,12 @@
 #include <windows.h>
 
 #else
+#include <threads.h>
 #include <unistd.h>
 
 #endif
 
 #include <fcntl.h>
-#include <io.h>
 #include <stdlib.h>
 
 int main()
@@ -44,7 +44,8 @@ int main()
 #if OS_WINDOWS
         Sleep(16);
 #else
-        usleep(160000);
+        struct timespec ts = {0, 16}; // 16 ms
+        thrd_sleep(&ts, &ts);
 #endif
         displayFrame(window, player);
     }
